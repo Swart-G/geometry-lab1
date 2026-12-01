@@ -52,14 +52,14 @@ $(x\pm1, y)$, $(x, y\pm1)$
 - При 8-связности дополнительно рассматриваются диагональные соседи:\
 $(x\pm1,y\pm1)$
 
-В моей реализации алгоритма используется обход в ширину (BFS) с помощью очереди. Берётся первый пиксель в очереди, обходятся его соседи, каждый незакрашенный сосед закрашивается и добавляется в конец очереди. Алгоритм завершается, когда очередь становится пустой. При использовании стека вместо очереди обход изменится на обход в глубину (DFS).\
+В моей реализации алгоритма используется обход в ширину (BFS) с помощью очереди. Берётся первый пиксель в очереди, обходятся его соседи, каждый не закрашенный сосед закрашивается и добавляется в конец очереди. Алгоритм завершается, когда очередь становится пустой. При использовании стека вместо очереди обход изменится на обход в глубину (DFS).\
 При 8-связности возможна протечка через диагональные участки границы, поскольку в этом случае допускается переход между пикселями, соприкасающимися углами.
 
 ### Алгоритм Scanline Fill (построчная заливка)
 Scanline Fill - алгоритм заполнения многоугольника, основанный на пересечении его рёбер с горизонтальными прямыми.\
 \
 Координата пересечения строки y с ребром определяется по формуле:\
-$x=x_0+\frac{(y-y_0)(x_1-x_0)}{y_1-y_0}$\
+$x=x_0+\frac{(y-y_0)(x_1-x_0)}{y_1-y_0}$
 
 > _Формула основана на уравнении прямой, проходящей через две точки._
 
@@ -73,25 +73,26 @@ $y \in [\min(y_o, y_1), \max(y_o, y_1))$\
 ### Сравнение алгоритмов Брезенхэма и DDA
 | Алогоритм Брезенхэма | DDA |
 | :---: | :---: |
-| ![](static_pic/png/case1_line6_bresenham.png) | ![](static_pic/png/case1_line6_dda.png) |
-| ![](static_pic/png/case1_line7_bresenham.png) | ![](static_pic/png/case1_line7_dda.png) |
-| ![](static_pic/png/case1_line8_bresenham.png) | ![](static_pic/png/case1_line8_dda.png) |
+| ![](./static_pic/png/case1_line6_bresenham.png) | ![](./static_pic/png/case1_line6_dda.png) |
+| ![](./static_pic/png/case1_line7_bresenham.png) | ![](./static_pic/png/case1_line7_dda.png) |
+| ![](./static_pic/png/case1_line8_bresenham.png) | ![](./static_pic/png/case1_line8_dda.png) |
+
 В этих примерах видно, что алгоритмы строят отрезки одинаковой длины, но выбирают разные пиксели в промежуточных точках. Разница обусловлена правилами выбора точек, когда идеальная прямая проходит идеально между двумя пикселями.
 
 ### Сравнение алгоритмов Flood Fill 4-связности и 8-связности
 | case | outline |  4-связность | 8-связность |
 | :---: | :---: | :---: | :---: |
-| case3 | ![](static_pic/png/case3_outline.png) | ![](static_pic/png/case3_floodfill_4.png) | ![](static_pic/png/case3_floodfill_8.png) |
-| case4 | ![](static_pic/png/case4_outline.png) | ![](static_pic/png/case4_floodfill_4.png) | ![](static_pic/png/case4_floodfill_8.png) |
+| case3 | ![](./static_pic/png/case3_outline.png) | ![](./static_pic/png/case3_floodfill_4.png) | ![](./static_pic/png/case3_floodfill_8.png) |
+| case4 | ![](./static_pic/png/case4_outline.png) | ![](./static_pic/png/case4_floodfill_4.png) | ![](./static_pic/png/case4_floodfill_8.png) |
 
 На изображениях видно, что при заливке фигуры с диагональными соединениями 8-связная заливка вызывает протечку, из-за чего закрашивается вся картинка, чего не возникает при 4-связной заливке.
 
 ## Тестовые примеры
 | | |
 | --- | :---: |
-| Отрезок; Первый октант | ![case1-line1](static_pic/png/case1_line1_bresenham.png) |
-| Отрезок; Отрицательный наклон | ![case1-line2](static_pic/png/case1_line2_bresenham.png) |
-| Отрезок; Вертикальный | ![case1-line3](static_pic/png/case1_line3_bresenham.png) |
-| Отрезок; Горизонтальный | ![case1-line4](static_pic/png/case1_line4_bresenham.png) |
-| Отрезок; Диагональ | ![case1-line5](static_pic/png/case1_line5_bresenham.png) |
-| Треугольник; Заливка (Scanline Fill) | ![](static_pic/png/case2_outline.png) ![](static_pic/png/case2_scanline.png) |
+| Отрезок; Первый октант | ![case1-line1](./static_pic/png/case1_line1_bresenham.png) |
+| Отрезок; Отрицательный наклон | ![case1-line2](./static_pic/png/case1_line2_bresenham.png) |
+| Отрезок; Вертикальный | ![case1-line3](./static_pic/png/case1_line3_bresenham.png) |
+| Отрезок; Горизонтальный | ![case1-line4](./static_pic/png/case1_line4_bresenham.png) |
+| Отрезок; Диагональ | ![case1-line5](./static_pic/png/case1_line5_bresenham.png) |
+| Треугольник; Заливка (Scanline Fill) | ![](./static_pic/png/case2_outline.png) ![](./static_pic/png/case2_scanline.png) |
