@@ -25,6 +25,8 @@ public:
 
   int getWidth() const;
   int getHeight() const;
+  bool getPixel(Point point) const;
+
   int getSteps() const;
   int getLineLength() const;
   int getFilledPixels() const;
@@ -37,7 +39,6 @@ public:
   void lineFillPolygon(Polygon &polygon);
   void floodFillPolygon(Point seed, bool isEightConnectivity = false);
   void drawLineDDA(Point start, Point end);
-  void savePGM(const std::string &filename, int scale = 10) const;
 
 private:
   std::vector<Point> rasterizeLine(Point start, Point end) const;

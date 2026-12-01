@@ -33,6 +33,17 @@ int Grid::getHeight() const { return height_; }
 
 int Grid::getWidth() const { return width_; }
 
+bool Grid::getPixel(Point point) const {
+  if (point.x >= width_ || point.x < 0) {
+    throw std::invalid_argument("Coordinate x is out of bounds");
+  }
+  if (point.y >= height_ || point.y < 0) {
+    throw std::invalid_argument("Coordinate y is out of bounds");
+  }
+
+  return grid_[point.x][point.y] == Grid::filledPixel;
+}
+
 int Grid::getSteps() const { return lastStats_.steps; }
 
 int Grid::getFilledPixels() const { return lastStats_.filledPixels; }
@@ -335,37 +346,4 @@ void Grid::drawLineDDA(Point start, Point end) {
   lastStats_.lineLength = linePixels.size();
   lastStats_.steps = linePixels.size() - 1;
   lastStats_.filledPixels = filledPixels;
-}
-
-void Grid::savePGM(const std::string &filename, int scale) const {
-  if (scale <= 0) {
-    throw std::invalid_argument("Scale must be greater than 0");
-  }
-
-  std::ofstream file(filename);
-
-  if (!file) {
-    throw std::runtime_error("Failed to open image file");
-  }
-
-  file << "P2\n";
-  file << width_ * scale << " " << height_ * scale << "\n";
-  file << "255\n";
-
-  for (int y = height_ * scale - 1; y >= 0; y--) {
-    for (int x = 0; x < width_ * scale; x++) {
-      int sourceX = x / scale;
-      int sourceY = y / scale;
-
-      int brightness = grid_[sourceX][sourceY] == filledPixel ? 0 : 255;
-
-      file << brightness << ' ';
-    }
-
-    file << '\n';
-  }
-
-  if (!file) {
-    throw std::runtime_error("Failed to write image file");
-  }
 }

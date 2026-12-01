@@ -6,6 +6,7 @@ project(Lab1 LANGUAGES CXX)
 add_executable(app
         src/main.cpp
         src/grid.cpp
+        utils/utils.cpp
 )
 
 target_compile_features(app PRIVATE cxx_std_20)

@@ -1,4 +1,6 @@
 #include "grid.hpp"
+#include "utils.hpp"
+
 #include <cstdio>
 #include <exception>
 #include <filesystem>
@@ -61,8 +63,8 @@ void runLineComparison(Point start, Point end, const std::string &filePrefix,
   if (!filePrefix.empty()) {
     const std::string linePrefix =
         filePrefix + "_line" + std::to_string(lineNumber);
-    grid1.savePGM(linePrefix + "_bresenham.pgm");
-    grid2.savePGM(linePrefix + "_dda.pgm");
+    utils::savePGM(grid1, linePrefix + "_bresenham.pgm");
+    utils::savePGM(grid2, linePrefix + "_dda.pgm");
   }
 }
 
@@ -73,14 +75,14 @@ void runScanlineTest(Polygon polygon, const std::string &filePrefix) { // 2
   grid.drawPolygon(polygon);
   grid.render();
   if (!filePrefix.empty()) {
-    grid.savePGM(filePrefix + "_outline.pgm");
+    utils::savePGM(grid, filePrefix + "_outline.pgm");
   }
 
   grid.lineFillPolygon(polygon);
   grid.render();
 
   if (!filePrefix.empty()) {
-    grid.savePGM(filePrefix + "_scanline.pgm");
+    utils::savePGM(grid, filePrefix + "_scanline.pgm");
   }
 }
 
@@ -92,7 +94,7 @@ void runFloodFillTest(Polygon square, Point seed, bool isEightConnectivity,
   grid.drawPolygon(square);
   grid.render();
   if (!filePrefix.empty() && !isEightConnectivity) {
-    grid.savePGM(filePrefix + "_outline.pgm");
+    utils::savePGM(grid, filePrefix + "_outline.pgm");
   }
 
   printf("Flood fill (%d-связность)\n", isEightConnectivity ? 8 : 4);
@@ -100,7 +102,7 @@ void runFloodFillTest(Polygon square, Point seed, bool isEightConnectivity,
   grid.render();
 
   if (!filePrefix.empty()) {
-    grid.savePGM(filePrefix + (isEightConnectivity ? "_floodfill_8.pgm"
+    utils::savePGM(grid, filePrefix + (isEightConnectivity ? "_floodfill_8.pgm"
                                                    : "_floodfill_4.pgm"));
   }
 }
